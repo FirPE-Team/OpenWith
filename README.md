@@ -22,6 +22,40 @@ OpenWith.exe "C:\path\to\file.txt"
 
 可以将此程序注册为 Windows 系统的"打开方式"程序，在右键菜单中显示。
 
+> 将以下注册表内容复制到注册表编辑器中，即可将 OpenWith 注册为系统默认的"打开方式"程序。
+> 注意：请确保 OpenWith.exe 已复制到系统目录（`C:\Windows\System32`）。
+
+```reg
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Undecided\shell\open\command]
+"DelegateExecute"=-
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Unknown\shell\Open\command]
+"DelegateExecute"=-
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Unknown\shell\openas\command]
+"DelegateExecute"=-
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Unknown\shell\OpenWithSetDefaultOn\command]
+"DelegateExecute"=-
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Applications\OpenWith.dll]
+"NoOpenWith"=""
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Undecided\shell\open\command]
+@="X:\\Windows\\System32\\OpenWith.exe \"%1\""
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Unknown\shell\Open\command]
+@="X:\\Windows\\System32\\OpenWith.exe \"%1\""
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Unknown\shell\openas\command]
+@="X:\\Windows\\System32\\OpenWith.exe \"%1\""
+
+[HKEY_LOCAL_MACHINE\Software\Classes\Unknown\shell\OpenWithSetDefaultOn\command]
+@="X:\\Windows\\System32\\OpenWith.exe \"%1\""
+```
+
 ## 构建说明
 
 ### 环境要求
