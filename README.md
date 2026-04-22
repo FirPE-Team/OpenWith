@@ -56,6 +56,13 @@ Windows Registry Editor Version 5.00
 @="X:\\Windows\\System32\\OpenWith.exe \"%1\""
 ```
 
+由于本程序未接管`文件属性`-`打开方式`关联，可在注册表中删除以下键值：
+
+```reg
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OpenWith]
+"OpenWithLauncher"=-
+```
+
 ## 构建说明
 
 ### 环境要求
